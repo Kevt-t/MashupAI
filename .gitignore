@@ -1,0 +1,8 @@
+node_modules/
+dist/
+uploads/
+*.wav
+*.mp3
+.env
+.DS_Store
+Thumbs.db

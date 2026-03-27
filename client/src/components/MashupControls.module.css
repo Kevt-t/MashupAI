@@ -1,0 +1,260 @@
+.section {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  animation: slide-in-up 400ms ease both;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.sectionTitle svg {
+  color: var(--color-accent-purple);
+}
+
+/* Selected tracks summary */
+.trackSummary {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.trackSlot {
+  flex: 1;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+  background: var(--color-bg-surface);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+  min-width: 0;
+}
+
+.trackSlot.filled {
+  border-style: solid;
+}
+
+.trackSlot.filledA {
+  border-color: rgba(124, 58, 237, 0.45);
+  background: rgba(124, 58, 237, 0.07);
+}
+
+.trackSlot.filledB {
+  border-color: rgba(6, 182, 212, 0.45);
+  background: rgba(6, 182, 212, 0.06);
+}
+
+.trackSlotLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.trackSlot.filledA .trackSlotLabel {
+  color: var(--color-accent-purple);
+}
+
+.trackSlot.filledB .trackSlotLabel {
+  color: var(--color-accent-cyan);
+}
+
+.trackSlot:not(.filled) .trackSlotLabel {
+  color: var(--color-text-muted);
+}
+
+.trackSlotName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackSlot:not(.filled) .trackSlotName {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Connector */
+.connector {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  font-weight: 300;
+  flex-shrink: 0;
+  align-self: center;
+  padding: 0 4px;
+}
+
+/* Generate button */
+.generateBtn {
+  width: 100%;
+  padding: 14px 24px;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--color-accent-gradient);
+  color: white;
+  border: none;
+  transition: opacity var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.generateBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.generateBtn:hover:not(:disabled)::before {
+  opacity: 0.07;
+}
+
+.generateBtn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.generateBtn:not(:disabled) {
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+}
+
+.generateBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btnInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btnHint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Generating state */
+.generatingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.spinner {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+
+.spinnerRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--color-accent-purple);
+  animation: spin 800ms linear infinite;
+}
+
+.spinnerRingOuter {
+  border-top-color: var(--color-accent-cyan);
+  animation-duration: 1400ms;
+  animation-direction: reverse;
+  inset: 4px;
+  opacity: 0.6;
+}
+
+.generatingTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.generatingStatus {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  animation: pulse-glow 2s ease infinite;
+}
+
+/* Error state */
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  text-align: center;
+}
+
+.errorIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-error);
+}
+
+.errorTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.errorMessage {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.retryBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.retryBtn:hover {
+  border-color: var(--color-accent-purple);
+  background: rgba(124, 58, 237, 0.08);
+}
